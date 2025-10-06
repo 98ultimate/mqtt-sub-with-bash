@@ -1,0 +1,16 @@
+[Unit]
+Description=My Startup Script
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/home/hacklab/mqtt-sub-with-bash/mqtt_command_listener.sh
+User=hacklab
+Group=hacklab
+WorkingDirectory=/home/hacklab/mqtt-sub-with-bash/
+# Load .env file
+EnvironmentFile=/home/hacklab/mqtt-sub-with-bash/.env
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
